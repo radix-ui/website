@@ -287,6 +287,12 @@ A draggable thumb. You can render multiple thumbs.
 <PropsTable
 	data={[
 		{
+			name: "name",
+			required: false,
+			type: "string",
+			description: "Overrides the form field name for this thumb.",
+		},
+		{
 			name: "asChild",
 			required: false,
 			type: "boolean",
@@ -319,6 +325,15 @@ A draggable thumb. You can render multiple thumbs.
 />
 
 ## Examples
+
+### Reading values from a form
+
+With `name="price"` on `Slider.Root`, a single value is submitted as `price`.
+When the slider has multiple values, each is submitted under `price[]`. Read
+them all with `new FormData(form).getAll("price[]")`.
+
+To submit separate fields, give each `Slider.Thumb` its own name, such as
+`name="minPrice"` and `name="maxPrice"`.
 
 ### Vertical orientation
 
