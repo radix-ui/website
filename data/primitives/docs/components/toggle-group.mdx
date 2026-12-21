@@ -108,7 +108,9 @@ Contains all the parts of a toggle group.
 			description: (
 				<span>
 					Event handler called when the pressed state of an item changes and{" "}
-					<Code>type</Code> is <Code>"single"</Code>.
+					<Code>type</Code> is <Code>"single"</Code>. When the pressed item is
+					deselected, the handler receives <Code>""</Code>. Use that value to keep
+					a controlled group with no pressed item.
 				</span>
 			),
 		},
