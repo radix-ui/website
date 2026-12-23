@@ -7,6 +7,266 @@ metaDescription: Radix Primitives releases and their changelogs.
 
 <Description>Radix Primitives releases and their changelogs.</Description>
 
+## December 17, 2026
+
+### Collapsible
+
+- Fixed `--radix-collapsible-content-height` and `--radix-collapsible-content-width` being undefined when the measured content size is `0`. <PRLink id={4326} />
+
+### Dismissable Layer
+
+- Fixed `DismissableLayer` unexpectedly dismissing via `onFocusOutside` when returning to a browser tab or window while focus was already on an outside element. <PRLink id={4376} />
+
+### Popover
+
+- Fixed `Popover.Content` not being positioned against `Popover.Anchor` when the anchor is rendered before `Popover.Trigger`. <PRLink id={3807} />
+
+### Other updates
+
+- Fixed a portal regression with nested layers inside a modal element when both open in the same update. <PRLink id={4381} />
+- Fixed nested modal layers that open later into an external container being hidden from the accessibility tree. <PRLink id={4388} />
+- Fixed `aria-hidden` utilities throwing, hanging, or hiding the wrong elements when a `<form>` contains a control whose `name` or `id` matches a built-in DOM property. <PRLink id={4387} />
+- Fixed refs not being cleared when a `Presence` child is replaced by one without them. <PRLink id={4389} />
+
+## December 16, 2026
+
+### Accessible Icon
+
+- Fixed `AccessibleIcon` throwing when its child is a lazy reference, such as an icon rendered by an async Server Component. <PRLink id={4316} />
+
+### Navigation Menu
+
+- Improved `NavigationMenu` performance by avoiding unnecessary re-renders when opening and closing items. <PRLink id={4337} />
+
+### Password Toggle Field
+
+- Fixed `PasswordToggleField.Toggle` rendering with the same `id` as the input. <PRLink id={4233} />
+
+### Popover
+
+- Fixed a non-modal `Popover` mounting focus guards, which could move focus to an invisible, non-semantic element. <PRLink id={4296} />
+
+### Popper
+
+- Added a `collisionStrategy` prop to the Popper-based content components listed below. Set it to `"shift"` to keep the content on its preferred side and shift it into view on collision instead of flipping it to the opposite side (the default `"flip"` behavior). <PRLink id={4336} />
+  - `Popover.Content`
+  - `Tooltip.Content`
+  - `HoverCard.Content`
+  - `DropdownMenu.Content` and `DropdownMenu.SubContent`
+  - `ContextMenu.Content` and `ContextMenu.SubContent`
+  - `Menubar.Content` and `Menubar.SubContent`
+  - `Select.Content` (with `position="popper"`)
+- Improved the performance of mounting Popper-based components while they're closed. <PRLink id={4344} />
+- Fixed a `virtualRef` anchor being lost after its component was hidden and shown again by `<Activity>`. <PRLink id={4332} />
+
+### Portal
+
+- Added `Portal.Provider` to set a default portal container via context. <PRLink id={3812} />
+- Fixed `Portal` re-rendering right after it mounts in React 18 and later, except during hydration. <PRLink id={3812} />
+- Fixed a hydration error when a `Portal` is given a `container` that already exists while hydrating. <PRLink id={3812} />
+
+### Radio Group
+
+- Added support for all arrow keys in `RadioGroup` regardless of `orientation`, matching native radio groups and the WAI-ARIA radio group pattern. <PRLink id={4353} />
+
+### Select
+
+- Fixed `Select` items remaining selectable when the `Select` becomes disabled while open. <PRLink id={4265} />
+
+### Slider
+
+- Added a `thumbAlignment` prop to `Slider.Root`. <PRLink id={[2806, 4352]} />
+  - `"edge-proportional"`: Stops thumbs at the slider's edges, keeping them within its bounds. The value is proportional to the pointer's position along the slider, so a dragged thumb moves slightly less than the pointer. This is the default and matches existing behavior.
+  - `"edge"`: Stops thumbs at the slider's edges like `"edge-proportional"`, while keeping the point where a thumb was grabbed under the pointer as it is dragged.
+  - `"center"`: Centers thumbs on the slider's edges at the minimum and maximum values, letting them extend past the edges.
+- Added an `origin` prop to `Slider.Range`. With a single thumb, the range fills from `origin` to the thumb instead of from `min`, which suits sliders centered on a value such as `0`. <PRLink id={4259} />
+- Fixed `Home` and `End` moving the first or last thumb instead of the focused thumb in sliders with multiple thumbs. <PRLink id={4281} />
+- Fixed focus jumping to a different thumb when the thumb being moved reaches another thumb's value. <PRLink id={4350} />
+- Fixed values being rounded off the step grid when `min` has more decimal places than `step`. <PRLink id={4306} />
+- Fixed `onValueCommit` being called before `onValueChange` for keyboard interactions. Each key press now calls `onValueChange` and then `onValueCommit`, matching pointer interactions. <PRLink id={4372} />
+- Fixed `minStepsBetweenThumbs` producing floating-point values or blocking valid steps when using a fractional step. <PRLink id={4348} />
+- Fixed focus moving to a `Slider` thumb after a form reset. <PRLink id={4363} />
+- Fixed pointer presses on the track not moving stacked thumbs when `preserveThumbOrder` is enabled. <PRLink id={2806} />
+- Fixed pressing an element inside `Slider.Thumb` moving the thumb as if the track was pressed. <PRLink id={4352} />
+- Fixed touch drags on a `Slider` stopping after the first move in some browsers. `Slider.Root` now sets `touch-action: none` by default for non-disabled sliders. <PRLink id={4373} />
+- Fixed `onValueCommit` being called during render for keyboard interactions in uncontrolled sliders, which caused a React warning and could call it twice in Strict Mode. <PRLink id={4361} />
+- Fixed `onValueCommit` not being called when a slider drag ended after a touch was cancelled. <PRLink id={3408} />
+
+### Tooltip
+
+- Fixed a closed `Tooltip` re-rendering when its trigger mounts. <PRLink id={4344} />
+
+### Other updates
+
+- Fixed `Presence` re-rendering right after it mounts while not present. <PRLink id={4341} />
+- Fixed `useId` scheduling a redundant update after mount in React 18 and later. <PRLink id={4340} />
+
+## December 7, 2026
+
+### Toast
+
+- Fixed toasts not rendering in React versions without `startTransition`. <PRLink id={4231} />
+- Fixed `Toast.Viewport` being hidden from assistive technology while a modal popover is open. <PRLink id={4216} />
+
+### Other updates
+
+- Added the `src` directory to published files for improved sourcemap support. <PRLink id={4330} />
+
+## December 6, 2026
+
+- Improved the performance of mounting `Checkbox`, `RadioGroup`, and `Switch` outside of forms. The hidden form input is no longer mounted and immediately removed on client renders. <PRLink id={4308} />
+- Fixed a trapped `FocusScope` moving focus to its container when an element inside it was removed while focus was moving between two elements. <PRLink id={4327} />
+
+## December 4, 2026
+
+### Context Menu
+
+- Fixed nested context menu triggers opening on a single touch long press. Only the innermost trigger now starts the long press timer. <PRLink id={4199} />
+
+### Dialog
+
+- Fixed taps on `Dialog.Overlay` often not closing a modal dialog on iOS Safari. <PRLink id={4209} />
+- Fixed broken ARIA attribute references for `Dialog.Title`, `Dialog.Description`, and `Dialog.Content` elements with `id` props. <PRLink id={4210} />
+
+### Dismissable Layer
+
+- Fixed a regression where a layer with `disableOutsidePointerEvents` could be un-clickable on the first frame it appears. While imperceptible to users, this could surface in tests and force the use of timeout hacks. <PRLink id={4105} />
+- Deferred outside interaction dispatch for programmatic clicks until React finishes the current passive effect commit. <PRLink id={4160} />
+
+### Radio Group
+
+- Added `aria-disabled` to the root group element. <PRLink id={3629} />
+
+### Scroll Area
+
+- Added an explicit `presentation` role to `ScrollArea.Content` to prevent browsers from inferring `table` based on its display style. <PRLink id={3801} />
+
+### Select
+
+- Fixed a React warning when composing `ScrollArea` inside `Select` due to conflicting inline `overflow` styles. <PRLink id={4211} />
+
+### Slider
+
+- Removed the `aria-disabled` attribute for enabled slider elements.
+
+### Other updates
+
+- Fixed a bug where a closed `DropdownMenu`, `ContextMenu`, or `Menubar` moved focus when the pointer moved over it while animating out. <PRLink id={4196} />
+- Fixed collision-flipped submenus closing before pointer clicks land in React 19. <PRLink id={4037} />
+- Improved the performance of hiding content outside of modal components. Elements that are never rendered are no longer marked, and `<script>` elements no longer prevent their ancestors from being hidden. <PRLink id={4215} />
+- Fixed type resolution for subpath imports when using `"moduleResolution": "node"`. <PRLink id={4321} />
+- Fixed `Escape` and `Tab` being handled while an [input method editor composition](https://developer.mozilla.org/en-US/docs/Glossary/Input_method_editor) is open. <PRLink id={4153} />
+
+## October 12, 2026
+
+### Context Menu
+
+- Allowed `side`, `sideOffset`, and `align` props to be overridden on `ContextMenu.Content`. <PRLink id={4118} />
+
+### Navigation Menu
+
+- Added a `data-state` attribute to the content element when using `NavigationMenu.Viewport` for consistency. <PRLink id={3787} />
+
+### Popover
+
+- Fixed `aria-controls` being set on `Popover.Trigger` while the popover is closed. <PRLink id={3773} />
+
+### Select
+
+- Fixed content alignment when all items are disabled. <PRLink id={3973} />
+- Fixed a bug where updating a `Select` value programmatically while inside a `<form>` would dispatch a `click` event from the hidden bubble select that propagated to ancestor `onClick` handlers.
+
+### Slider
+
+- Fixed a bug where updating a `Slider` value programmatically while inside a `<form>` would dispatch an `input` event that propagated to ancestor `onInput` handlers. <PRLink id={4188} />
+
+### Slot
+
+- Fixed `Slot` throwing when an `asChild` child is a lazy reference whose resolved value is itself a lazy reference. <PRLink id={4152} />
+
+### Toast
+
+- Fixed `Toast.Viewport` forcing a still-hydrating Suspense boundary to client-render. <PRLink id={4183} />
+
+### Tooltip
+
+- Fixed a bug where tabbing away from a focusable tooltip trigger nested in a modal popover moved focus to the popover's root instead of the next element in the popover. <PRLink id={4117} />
+
+### Other updates
+
+- Allowed explicit `undefined` for all optional types for compatibility with TypeScript's `exactOptionalPropertyTypes` flag. <PRLink id={4173} />
+- Fixed a type regression where callback props that were previously declared as methods rejected handlers whose parameter is narrower than the prop's. <PRLink id={[4200, 4201]} />
+- Fixed bugs in form-nested control components where a user-driven change was treated as programmatic in some cases, preventing bubbled event handlers from being called. <PRLink id={4190} />
+- Fixed timing bugs in `useCallbackRef`.
+- Fixed `FocusScope` throwing a `TypeError` in test environments after teardown. <PRLink id={4149} />
+- Fixed a bug resulting from incorrect tree-shaking in SWC-minified code. <PRLink id={4106} />
+- Made some small breaking changes to the unstable collection APIs. This package is an undocumented internal utility, and its unstable APIs may change without a major version bump. <PRLink id={[4184, 4186]} />
+  - Renamed `unstable_CollectionProps` to `unstable_CollectionSlotProps` and `unstable_CollectionItemMap` to `unstable_CollectionDict`.
+  - Added `useGetCollection` to the functions returned from `unstable_createCollection`.
+  - Fixed display names of the collection context providers returned from `unstable_createCollection`.
+  - Fixed collections keeping a stale item order when React moved items in the DOM without remounting them.
+
+## October 5, 2026
+
+### Dialog
+
+- Fixed nested, portalled layers being unusable inside a modal layer. A non-modal popover rendered inside a modal Dialog previously broke some user interactions because the modal layer's trapped `FocusScope` reclaimed focus, and its `RemoveScroll` only allowed scrolling within the modal content. <PRLink id={3909} />
+
+### Navigation Menu
+
+- Added a `disableToggle` prop to `NavigationMenu.Sub`. <PRLink id={4011} />
+  - `true`: Clicking the trigger of an already-open submenu item keeps it open. This is the default and matches existing behavior.
+  - `false`: Clicking the trigger of a submenu item toggles it open or closed.
+- Added an `activationMode` prop to `NavigationMenu.Root` and `NavigationMenu.Sub`. <PRLink id={4011} />
+  - `"automatic"`: Hovering or focusing a trigger opens its item, and moving away from the trigger closes it after a short delay. This is the default and matches existing behavior.
+  - `"manual"`: Pointer entry and focus never open an item. The item opens when its trigger is clicked.
+  - When `activationMode` is omitted on `NavigationMenu.Sub`, it inherits the value from the parent `NavigationMenu.Root`, so setting `"manual"` on the root also applies to submenus unless a submenu opts back in to `"automatic"`.
+- Fixed a bug where a submenu's `defaultValue` was reset when an external element was focused before the menu opened. <PRLink id={3935} />
+- Fixed a bug where `NavigationMenu.Viewport` discarded its children and rendered the active content in their place. The active content is now rendered inside the consumer's element alongside any children it already had. <PRLink id={4089} />
+
+### Popover
+
+- Added `Popover.Title` and `Popover.Description` parts that provide accessible names and descriptions for popover content. <PRLink id={3998} />
+
+### Scroll Area
+
+Added a `ScrollArea.Content` part so consumers can own the wrapper element implicitly rendered by `ScrollArea.Viewport`. Pass `disableImplicitContentElement` to the viewport and render `ScrollArea.Content` as its child. <PRLink id={4088} />
+
+```tsx
+<ScrollArea.Root>
+	<ScrollArea.Viewport disableImplicitContentElement>
+		<ScrollArea.Content>{children}</ScrollArea.Content>
+	</ScrollArea.Viewport>
+	<ScrollArea.Scrollbar>
+		<ScrollArea.Thumb />
+	</ScrollArea.Scrollbar>
+</ScrollArea.Root>
+```
+
+In the next major release, the viewport will no longer render this element implicitly. We recommend migrating to this API now for a smoother upgrade.
+
+We also fixed a bug where `asChild` on `ScrollArea.Viewport` merged props onto the implicit content element instead of the consumer's element. <PRLink id={4088} />
+
+### Slider
+
+- Added a `preserveThumbOrder` prop to `Slider` that prevents thumbs from crossing over one another. When enabled, each thumb is constrained to the values of its neighbors instead of swapping positions when dragged past them. <PRLink id={4008} />
+
+### Other updates
+
+- Added support for multiple `aria-describedby` attributes, so id strings from a component and its child are merged, normalized, and deduplicated instead of one replacing the other. <PRLink id={4051} />
+- Fixed a bug where internal event handlers were still called on disabled `Select.Item` elements. <PRLink id={4057} />
+- Fixed a bug where a paused `Toast` would not auto-close after its `duration` changed while the timer was paused. <PRLink id={4059} />
+- Fixed a bug where a focused element inside `Tabs.Content` did not fire a blur event before the tab switched. `Tabs.Trigger` now moves focus before the tab's state change. <PRLink id={4060} />
+- Fixed compatibility issues with React Server Components. <PRLink id={4076} />
+
+## July 24, 2026
+
+- Reverted breaking changes that caused compatibility issues with React Server Components.
+
+## July 22, 2026
+
+- Republished all packages through CI to attach provenance attestations. The previous versions were published manually outside of CI and shipped without provenance. This release contains no code changes.
+
 ## July 20, 2026
 
 ### Dialog
@@ -33,6 +293,7 @@ metaDescription: Radix Primitives releases and their changelogs.
 - Fixed dev-only checks with conditional exports so dev warnings are dropped from production builds. <PRLink id={4039} />
 - Added per-primitive subpath entry points so each primitive can be imported directly, eg. `import { Accordion } from "radix-ui/accordion"` or `import * as Accordion from "radix-ui/accordion"`. This mirrors the namespaced exports available from the root `radix-ui` entry point. <PRLink id={4020} />
 - Fixed a bug where updating a `Checkbox`, `Switch`, or `RadioGroup` value programmatically (eg. a "select all" control) while inside a `<form>` would dispatch a `click` event from the hidden bubble input that propagated to ancestor `onClick` handlers. <PRLink id={4028} />
+- Fixed a regression where importing primitives from the root `radix-ui` entry point erased every primitive's types to `any`.
 
 ## July 6, 2026
 
@@ -56,6 +317,49 @@ metaDescription: Radix Primitives releases and their changelogs.
 - Cleared the close timer when unmounting `Toast` components to prevent memory leaks and errors in test environments. <PRLink id={3794} />
 - Fixed infinite re-render loop in React 19 caused by unstable composed ref callback references. <PRLink id={3967} /> <PRLink id={3968} />
 - Removed global `React.CSSProperties` augmentation from emitted declaration files. <PRLink id={3983} />
+
+## June 15, 2026
+
+### Avatar
+
+- Fixed several edge cases with Avatar's loading state. <PRLink id={3942} />
+  - An avatar's fallback would not be displayed again if its image component unmounted. This is now fixed.
+  - Rendering multiple `Avatar.Image` components per `Avatar.Root` was never supported and results in buggy, unpredictable behavior. We now warn about this in development.
+  - Zero-sized images were treated as `loading`, meaning that `onLoadingStatusChange` was never called once loaded. A zero-sized image now triggers an `error` status on load.
+
+### Password Toggle Field
+
+- Renamed the misspelled `onVisiblityChange` prop to `onVisibilityChange`. <PRLink id={3944} />
+- Fixed prop type definitions to include `asChild` for all component parts. <PRLink id={3954} />
+
+### Scroll Area
+
+- Stabilized the viewport style tag unless the nonce changes. <PRLink id={3957} />
+
+### Select
+
+- Allowed a `Select.Item` with an empty string value to act as a "clear" option. Selecting it resets the selection back to the placeholder, restoring the native `<select>` behavior for optional selects. Previously, using an empty string value would throw an error. <PRLink id={3960} />
+- Fixed a bug where typeahead search resulted in focusing an element that no longer exists.
+
+### Slot
+
+- `SlotProps` and `createSlot` now accept generic type arguments to specify the type of element a slot should render, as well as its props. <PRLink id={3948} />
+
+```tsx
+const Slot = createSlot<HTMLButtonElement, MyCustomButtonProps>("Slot");
+```
+
+### Toggle Group
+
+- Updated single-select and multi-select toggle groups to use the `radiogroup` and `toolbar` roles, respectively. <PRLink id={3189} />
+
+### Other updates
+
+- Fixed a regression that caused submenu misalignment when using custom portals.
+- Removed dev-only warnings for dialogs when a title and/or description is not rendered. <PRLink id={3946} />
+- Fixed a bug where menus and submenus remained open after a window loses focus. <PRLink id={3938} />
+- Fixed Dismissable Layer so outside interactions stopped by extension UI overlays do not dismiss dialogs or popovers. <PRLink id={3928} />
+- Fixed `Duplicate index signature` errors that surfaced when consuming multiple packages together.
 
 ## June 6, 2026
 
