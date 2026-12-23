@@ -34,7 +34,9 @@ import { ScrollArea } from "radix-ui";
 
 export default () => (
 	<ScrollArea.Root>
-		<ScrollArea.Viewport />
+		<ScrollArea.Viewport disableImplicitContentElement>
+			<ScrollArea.Content />
+		</ScrollArea.Viewport>
 		<ScrollArea.Scrollbar orientation="horizontal">
 			<ScrollArea.Thumb />
 		</ScrollArea.Scrollbar>
@@ -141,6 +143,46 @@ Contains all the parts of a scroll area.
 ### Viewport
 
 The viewport area of the scroll area.
+
+<PropsTable
+	data={[
+		{
+			name: "asChild",
+			required: false,
+			type: "boolean",
+			default: "false",
+			description: (
+				<>
+					Change the default rendered element for the one passed as a child,
+					merging their props and behavior.
+					<br />
+					<br />
+					Read our <a href="../guides/composition">Composition</a> guide for
+					more details.
+				</>
+			),
+		},
+		{
+			name: "disableImplicitContentElement",
+			required: false,
+			type: "boolean",
+			default: "false",
+			description: (
+				<span>
+					When <Code>true</Code>, the viewport no longer renders its own wrapper
+					element around the content, and you must render{" "}
+					<Code>ScrollArea.Content</Code> as its direct child instead.
+				</span>
+			),
+		},
+	]}
+/>
+
+### Content
+
+Wraps the scrollable content so that its size can be measured. Must be a direct child of `ScrollArea.Viewport`, with `disableImplicitContentElement` set on the viewport.
+
+> **Note:** The viewport renders this element for you by default. That will no longer happen in the next major release, so we recommend rendering `ScrollArea.Content` yourself now for a smoother upgrade.
 
 <PropsTable
 	data={[

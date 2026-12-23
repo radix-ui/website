@@ -252,6 +252,21 @@ The component that pops out when the hover card is open.
 			),
 		},
 		{
+			name: "collisionStrategy",
+			type: '"flip" | "shift"',
+			typeSimple: "enum",
+			default: '"flip"',
+			description: (
+				<span>
+					How the content avoids collisions on its <Code>side</Code> when{" "}
+					<Code>avoidCollisions</Code> is enabled. <Code>"flip"</Code> moves the
+					content to the opposite side of the anchor. <Code>"shift"</Code> keeps
+					the content on its preferred side and shifts it into view, which may
+					cause it to overlap the anchor.
+				</span>
+			),
+		},
+		{
 			name: "collisionBoundary",
 			type: "Element | null | Array<Element | null>",
 			typeSimple: "Boundary",

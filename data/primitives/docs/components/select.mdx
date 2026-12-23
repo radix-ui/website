@@ -447,6 +447,22 @@ The component that pops out when the select is open.
 			),
 		},
 		{
+			name: "collisionStrategy",
+			type: '"flip" | "shift"',
+			typeSimple: "enum",
+			default: '"flip"',
+			description: (
+				<span>
+					How the content avoids collisions on its <Code>side</Code> when{" "}
+					<Code>avoidCollisions</Code> is enabled. <Code>"flip"</Code> moves the
+					content to the opposite side of the anchor. <Code>"shift"</Code> keeps
+					the content on its preferred side and shifts it into view, which may
+					cause it to overlap the anchor. Only available when{" "}
+					<Code>position</Code> is set to <Code>popper</Code>.
+				</span>
+			),
+		},
+		{
 			name: "collisionBoundary",
 			type: "Element | null | Array<Element | null>",
 			typeSimple: "Boundary",
@@ -638,7 +654,9 @@ The component that contains the select items.
 			type: "string",
 			description: (
 				<span>
-					The value given as data when submitted with a <Code>name</Code>.
+					The value given as data when submitted with a <Code>name</Code>. Use
+					an empty string to create an item that clears the selection and shows
+					the placeholder again.
 				</span>
 			),
 		},

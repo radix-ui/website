@@ -314,6 +314,37 @@ The component that pops out in an open context menu.
 			),
 		},
 		{
+			name: "side",
+			type: '"top" | "right" | "bottom" | "left"',
+			typeSimple: "enum",
+			default: '"right"',
+			description: (
+				<span>
+					The preferred side of the pointer to render against when open. Will be
+					reversed when collisions occur and <Code>avoidCollisions</Code> is
+					enabled.
+				</span>
+			),
+		},
+		{
+			name: "sideOffset",
+			type: "number",
+			default: "2",
+			description: <span>The distance in pixels from the pointer.</span>,
+		},
+		{
+			name: "align",
+			type: '"start" | "center" | "end"',
+			typeSimple: "enum",
+			default: '"start"',
+			description: (
+				<span>
+					The preferred alignment against the pointer. May change when
+					collisions occur.
+				</span>
+			),
+		},
+		{
 			name: "alignOffset",
 			type: "number",
 			default: "0",
@@ -330,6 +361,21 @@ The component that pops out in an open context menu.
 					When <Code>true</Code>, overrides the <Code>side</Code> and
 					<Code>align</Code> preferences to prevent collisions with boundary
 					edges.
+				</span>
+			),
+		},
+		{
+			name: "collisionStrategy",
+			type: '"flip" | "shift"',
+			typeSimple: "enum",
+			default: '"flip"',
+			description: (
+				<span>
+					How the content avoids collisions on its <Code>side</Code> when{" "}
+					<Code>avoidCollisions</Code> is enabled. <Code>"flip"</Code> moves the
+					content to the opposite side of the anchor. <Code>"shift"</Code> keeps
+					the content on its preferred side and shifts it into view, which may
+					cause it to overlap the anchor.
 				</span>
 			),
 		},
@@ -1107,6 +1153,21 @@ The component that pops out when a submenu is open. Must be rendered inside `Con
 					When <Code>true</Code>, overrides the <Code>side</Code> and
 					<Code>align</Code> preferences to prevent collisions with boundary
 					edges.
+				</span>
+			),
+		},
+		{
+			name: "collisionStrategy",
+			type: '"flip" | "shift"',
+			typeSimple: "enum",
+			default: '"flip"',
+			description: (
+				<span>
+					How the content avoids collisions on its <Code>side</Code> when{" "}
+					<Code>avoidCollisions</Code> is enabled. <Code>"flip"</Code> moves the
+					content to the opposite side of the anchor. <Code>"shift"</Code> keeps
+					the content on its preferred side and shifts it into view, which may
+					cause it to overlap the anchor.
 				</span>
 			),
 		},

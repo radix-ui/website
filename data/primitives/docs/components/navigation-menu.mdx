@@ -114,6 +114,20 @@ Contains all the parts of a navigation menu.
 				"How much time a user has to enter another trigger without incurring a delay again.",
 		},
 		{
+			name: "activationMode",
+			required: false,
+			type: '"automatic" | "manual"',
+			typeSimple: "enum",
+			default: '"automatic"',
+			description: (
+				<span>
+					When <Code>"automatic"</Code>, hovering or focusing a trigger opens
+					its item, and moving away closes it after a short delay. When{" "}
+					<Code>"manual"</Code>, items only open when their trigger is clicked.
+				</span>
+			),
+		},
+		{
 			name: "dir",
 			required: false,
 			type: '"ltr" | "rtl"',
@@ -176,6 +190,33 @@ Signifies a submenu. Use it in place of the root part when nested to create a su
 			type: "(value: string) => void",
 			typeSimple: "function",
 			description: "Event handler called when the value changes.",
+		},
+		{
+			name: "activationMode",
+			required: false,
+			type: '"automatic" | "manual"',
+			typeSimple: "enum",
+			description: (
+				<span>
+					When <Code>"automatic"</Code>, hovering or focusing a trigger opens
+					its item. When <Code>"manual"</Code>, items only open when their
+					trigger is clicked. If omitted, inherits from the parent{" "}
+					<Code>NavigationMenu.Root</Code>.
+				</span>
+			),
+		},
+		{
+			name: "disableToggle",
+			required: false,
+			type: "boolean",
+			default: "true",
+			description: (
+				<span>
+					When <Code>true</Code>, clicking the trigger of an open submenu item
+					keeps it open. When <Code>false</Code>, clicking it again closes the
+					item.
+				</span>
+			),
 		},
 		{
 			name: "orientation",
@@ -601,6 +642,25 @@ You can create a vertical menu by using the `orientation` prop.
 		<NavigationMenu.Item>
 			<NavigationMenu.Trigger>Item two</NavigationMenu.Trigger>
 			<NavigationMenu.Content>Item Two content</NavigationMenu.Content>
+		</NavigationMenu.Item>
+	</NavigationMenu.List>
+</NavigationMenu.Root>
+```
+
+### Open on click
+
+By default, items open when their trigger is hovered or focused. Set `activationMode` to `"manual"` to open and close them by clicking the trigger instead. Submenus inherit this value unless they set their own.
+
+```jsx line=1
+<NavigationMenu.Root __activationMode__="manual">
+	<NavigationMenu.List>
+		<NavigationMenu.Item>
+			<NavigationMenu.Trigger>Item one</NavigationMenu.Trigger>
+			<NavigationMenu.Content>Item one content</NavigationMenu.Content>
+		</NavigationMenu.Item>
+		<NavigationMenu.Item>
+			<NavigationMenu.Trigger>Item two</NavigationMenu.Trigger>
+			<NavigationMenu.Content>Item two content</NavigationMenu.Content>
 		</NavigationMenu.Item>
 	</NavigationMenu.List>
 </NavigationMenu.Root>
