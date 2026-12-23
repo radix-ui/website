@@ -182,6 +182,44 @@ Contains all the parts of a slider. It will render an `input` for each thumb whe
 			),
 		},
 		{
+			name: "preserveThumbOrder",
+			required: false,
+			type: "boolean",
+			default: "false",
+			description: (
+				<span>
+					When <Code>true</Code>, prevents thumbs from crossing over one
+					another. Each thumb is constrained to the values of its neighbors
+					instead of swapping positions when dragged past them.
+				</span>
+			),
+		},
+		{
+			name: "thumbAlignment",
+			required: false,
+			type: '"edge-proportional" | "edge" | "center"',
+			typeSimple: "enum",
+			default: '"edge-proportional"',
+			description: (
+				<span>
+					How thumbs align with the edges of the slider at the minimum and
+					maximum values.
+					<br />
+					<br />
+					<Code>"edge-proportional"</Code> stops thumbs at the slider's edges.
+					The value is proportional to the pointer's position along the slider,
+					so a dragged thumb moves slightly less than the pointer.
+					<br />
+					<Code>"edge"</Code> stops thumbs at the slider's edges, while keeping
+					the point where a thumb was grabbed under the pointer as it is
+					dragged.
+					<br />
+					<Code>"center"</Code> centers thumbs on the slider's edges, letting
+					them extend past the edges.
+				</span>
+			),
+		},
+		{
 			name: "form",
 			required: false,
 			type: "string",
@@ -262,6 +300,18 @@ The range part. Must live inside `Slider.Track`.
 					Read our <a href="../guides/composition">Composition</a> guide for
 					more details.
 				</>
+			),
+		},
+		{
+			name: "origin",
+			required: false,
+			type: "number",
+			description: (
+				<span>
+					The value the range fills from when the slider has a single thumb.
+					Defaults to the slider's <Code>min</Code>. Ignored when there are
+					multiple thumbs.
+				</span>
 			),
 		},
 	]}
@@ -429,6 +479,41 @@ export default () => (
 			<Slider.Range />
 		</Slider.Track>
 		<Slider.Thumb />
+		<Slider.Thumb />
+	</Slider.Root>
+);
+```
+
+### Preserve thumb order
+
+By default, a thumb dragged past its neighbor swaps positions with it. Use `preserveThumbOrder` to stop each thumb at its neighbor's value instead.
+
+```jsx line=4
+import { Slider } from "radix-ui";
+
+export default () => (
+	<Slider.Root defaultValue={[25, 75]} __preserveThumbOrder__>
+		<Slider.Track>
+			<Slider.Range />
+		</Slider.Track>
+		<Slider.Thumb />
+		<Slider.Thumb />
+	</Slider.Root>
+);
+```
+
+### Fill from a custom origin
+
+Use the `origin` prop on `Slider.Range` to fill the range from a value other than `min`. This suits sliders centered on a value such as `0`.
+
+```jsx line=6
+import { Slider } from "radix-ui";
+
+export default () => (
+	<Slider.Root defaultValue={[25]} min={-100} max={100}>
+		<Slider.Track>
+			<Slider.Range __origin__={0} />
+		</Slider.Track>
 		<Slider.Thumb />
 	</Slider.Root>
 );

@@ -37,6 +37,32 @@ import { Portal } from "radix-ui";
 export default () => <Portal.Root>Content</Portal.Root>;
 ```
 
+## Set a default container
+
+Use `Portal.Provider` to set the default container for every portal inside it, including the `Portal` parts of other primitives such as `Dialog.Portal`. This is useful when your app renders inside a shadow root, or when all portaled content should share one container.
+
+```jsx line=5,8,16
+import * as React from "react";
+import { Dialog, Portal } from "radix-ui";
+
+export default () => {
+	const [container, setContainer] = React.useState(null);
+	return (
+		<div>
+			<Portal.Provider __container__={container}>
+				<Dialog.Root>
+					<Dialog.Trigger />
+					<Dialog.Portal>…</Dialog.Portal>
+				</Dialog.Root>
+			</Portal.Provider>
+
+			{/* Portaled content will be rendered here */}
+			<div ref={__setContainer__} />
+		</div>
+	);
+};
+```
+
 ## API Reference
 
 ### Root
@@ -66,6 +92,28 @@ Anything you put inside this component will be rendered in a separate `<div>` el
 			type: "HTMLElement",
 			description:
 				"A optional different container where the portaled content should be appended.",
+		},
+	]}
+/>
+
+### Provider
+
+Sets the default container for the portals inside it. A portal's own `container` prop takes precedence.
+
+<PropsTable
+	data={[
+		{
+			name: "container",
+			required: true,
+			type: "Element | DocumentFragment | null | undefined",
+			typeSimple: "Element | DocumentFragment | null",
+			description: (
+				<span>
+					The default container where portaled content should be appended. Falls
+					back to <Code>document.body</Code> when <Code>null</Code> or{" "}
+					<Code>undefined</Code>.
+				</span>
+			),
 		},
 	]}
 />
