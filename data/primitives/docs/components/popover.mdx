@@ -213,6 +213,20 @@ The component that pops out when the popover is open.
 			),
 		},
 		{
+			name: "loopFocus",
+			required: false,
+			type: "boolean",
+			default: "true",
+			description: (
+				<span>
+					Controls what happens when tabbing past the edges of a non-modal
+					popover. When <Code>true</Code>, focus wraps around inside the
+					popover. When <Code>false</Code>, focus leaves the popover as if it
+					directly followed the trigger in the tab order.
+				</span>
+			),
+		},
+		{
 			name: "onOpenAutoFocus",
 			type: "(event: Event) => void",
 			typeSimple: "function",

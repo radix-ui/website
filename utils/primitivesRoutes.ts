@@ -101,6 +101,10 @@ export const primitivesRoutes = [
 				title: "Direction Provider",
 				slug: "primitives/docs/utilities/direction-provider",
 			},
+			{
+				title: "Dismissable Layer",
+				slug: "primitives/docs/utilities/dismissable-layer",
+			},
 			{ title: "Portal", slug: "primitives/docs/utilities/portal" },
 			{ title: "Slot", slug: "primitives/docs/utilities/slot" },
 			{
