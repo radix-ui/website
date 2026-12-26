@@ -24,12 +24,18 @@ export function ReleasesPagination({ page, pageCount }: { page: number; pageCoun
 			areas={{ initial: '"number number" "newer older"', sm: '"newer number older"' }}
 			asChild
 		>
-			<nav aria-labelledby="releases-pagination">
+			<nav aria-labelledby="releases-pagination" aria-describedby="releases-pagination-count">
 				<VisuallyHidden id="releases-pagination" asChild>
 					<h2>Pagination</h2>
 				</VisuallyHidden>
 				<Flex gridArea="number" justify={{ sm: "center" }}>
-					<Text size="2" color="gray" highContrast className={styles.pageNumber}>
+					<Text
+						size="2"
+						color="gray"
+						highContrast
+						className={styles.pageNumber}
+						id="releases-pagination-count"
+					>
 						Page {page} of {pageCount}
 					</Text>
 				</Flex>
