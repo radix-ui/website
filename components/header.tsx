@@ -7,7 +7,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { GitHubLogoIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 import NextLink from "next/link";
 import type { Route } from "next";
-import { useMobileMenuContext } from "./mobile-menu-context";
+import { MobileMenuOverlayContext, useMobileMenuContext } from "./mobile-menu-context";
 import { classNames } from "@utils/classNames";
 import { RadixLogo, RadixLogoIcon } from "./radix-logo";
 import { RemoveScroll } from "react-remove-scroll";
@@ -23,6 +23,7 @@ type ScrollState = "at-top" | "scrolling-up" | "scrolling-down";
 
 export const Header = ({ children, gitHubLink, ghost }: HeaderProps) => {
 	const mobileMenu = useMobileMenuContext();
+	const inMobileMenuOverlay = React.use(MobileMenuOverlayContext);
 	const pathname = usePathname();
 
 	const [scrollState, setScrollState] = React.useState<ScrollState>("at-top");
@@ -172,8 +173,18 @@ export const Header = ({ children, gitHubLink, ghost }: HeaderProps) => {
 									size="3"
 									variant="ghost"
 									color="gray"
+									aria-label="Navigation"
+									aria-expanded={mobileMenu.open}
 									data-state={mobileMenu.open ? "open" : "closed"}
-									onClick={() => mobileMenu.setOpen((open) => !open)}
+									ref={inMobileMenuOverlay ? undefined : mobileMenu.triggerRef}
+									autoFocus={inMobileMenuOverlay}
+									inert={mobileMenu.open && !inMobileMenuOverlay}
+									onClick={() => {
+										mobileMenu.setOpen((open) => !open);
+										if (inMobileMenuOverlay) {
+											requestAnimationFrame(() => mobileMenu.triggerRef.current?.focus());
+										}
+									}}
 									className={styles.MobileMenuButton}
 								>
 									<HamburgerMenuIcon width="16" height="16" />
