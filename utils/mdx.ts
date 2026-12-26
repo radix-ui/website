@@ -6,6 +6,7 @@ import matter from "gray-matter";
 import compareVersions from "compare-versions";
 import { bundleMDX } from "mdx-bundler";
 import remarkSlug from "remark-slug";
+import { visit } from "unist-util-visit";
 import rehypeHeroCodeBlock from "@utils/rehype-hero-code-block";
 import rehypeMetaAttribute from "@utils/rehype-meta-attribute.mjs";
 import rehypeHighlightCode from "@utils/rehype-highlight-code.mjs";
@@ -36,10 +37,24 @@ export const getAllFrontmatter = (fromPath: string) => {
 
 export const getMdxBySlug = cache(async (basePath: string, slug: string) => {
 	const source = fs.readFileSync(path.join(DATA_PATH, basePath, `${slug}.mdx`), "utf8");
+	return bundleMdxSource(source, slug);
+});
+
+export const getMdxFromSource = cache(
+	async (source: string, slug: string, headingIdsKey?: string) => {
+		const headingIds = headingIdsKey ? headingIdsKey.split("\0") : undefined;
+		return bundleMdxSource(source, slug, headingIds);
+	},
+);
+
+async function bundleMdxSource(source: string, slug: string, headingIds?: string[]) {
 	const { frontmatter, code } = await bundleMDX({
 		source: source,
 		mdxOptions(options, _frontmatter) {
-			options.remarkPlugins = [...(options.remarkPlugins ?? []), remarkSlug];
+			options.remarkPlugins = [
+				...(options.remarkPlugins ?? []),
+				headingIds ? remarkAssignHeadingIds(headingIds) : remarkSlug,
+			];
 			options.rehypePlugins = [
 				...(options.rehypePlugins ?? []),
 				rehypeHeroCodeBlock,
@@ -58,7 +73,35 @@ export const getMdxBySlug = cache(async (basePath: string, slug: string) => {
 		} as Frontmatter,
 		code,
 	};
-});
+}
+
+function remarkAssignHeadingIds(headingIds: string[]) {
+	return () => (tree: unknown) => {
+		let index = 0;
+
+		visit(
+			tree as never,
+			"heading",
+			(node: { data?: { id?: string; hProperties?: { id?: string } } }) => {
+				const id = headingIds[index++];
+				if (!id) {
+					throw new Error("Missing heading id while compiling paginated releases");
+				}
+
+				const data = node.data || (node.data = {});
+				const props = data.hProperties || (data.hProperties = {});
+				data.id = id;
+				props.id = id;
+			},
+		);
+
+		if (index !== headingIds.length) {
+			throw new Error(
+				`Heading id count mismatch: assigned ${index}, expected ${headingIds.length}`,
+			);
+		}
+	};
+}
 
 export function getAllVersionsFromPath(fromPath: string) {
 	const PATH = path.join(DATA_PATH, fromPath);
