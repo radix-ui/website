@@ -1,7 +1,16 @@
+import { Buffer } from "node:buffer";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Node 26 raised Buffer.poolSize to 64 KiB. Next.js 16 still enqueues pooled
+// Buffers into byte streams during `next dev`, and those ArrayBuffers are not
+// detachable, so docs pages 500 with "ArrayBuffer is not detachable". Keep the
+// Node 24 pool size until Next copies chunks before enqueue.
+if (Buffer.poolSize > 8192) {
+	Buffer.poolSize = 8192;
+}
 
 // Build context. Workers Builds injects WORKERS_CI_BRANCH; any branch other
 // than the production branch is a preview build. NEXT_PUBLIC_SITE_ENV=preview
