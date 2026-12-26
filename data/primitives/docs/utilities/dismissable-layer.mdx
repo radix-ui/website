@@ -1,0 +1,79 @@
+---
+metaTitle: Dismissable Layer
+metaDescription: Controls how outside elements injected into the DOM behave while a modal layer is open.
+name: dismissable-layer
+---
+
+# Dismissable Layer
+
+<Description>
+	Controls how outside elements injected into the DOM behave while a modal layer
+	is open.
+</Description>
+
+<Highlights
+	features={[
+		"Opt third-party elements back into pointer interactions beneath a modal layer.",
+	]}
+/>
+
+This is an unstable API intended as an escape hatch for advanced interop scenarios. Import it using the `unstable_` prefix. Its API may change between minor releases.
+
+## Anatomy
+
+Import the component.
+
+```jsx
+import { unstable_DismissableLayer as DismissableLayer } from "radix-ui";
+
+export default () => <DismissableLayer.Provider />;
+```
+
+## API Reference
+
+### Provider
+
+Wraps your app to control how elements injected into the DOM are treated while a layer (such as a `Dialog` or `Popover`) is open.
+
+<PropsTable
+	data={[
+		{
+			name: "onInertElementsAdded",
+			required: false,
+			type: "(nodes: Set<Element>) => void",
+			typeSimple: "function",
+			description: (
+				<span>
+					Called with the set of elements that a modal layer made inert after
+					they were appended to the DOM. Use it to opt specific elements back
+					into pointer interactions, move them into the foreground, or otherwise
+					manipulate them as needed. Only the top-most modal layer's handler is
+					called.
+				</span>
+			),
+		},
+	]}
+/>
+
+## Example
+
+Wrap your application with the `Provider` and opt a third-party overlay back into pointer interactions.
+
+```jsx
+import { unstable_DismissableLayer as DismissableLayer } from "radix-ui";
+
+export default () => (
+	<DismissableLayer.Provider
+		onInertElementsAdded={(nodes) => {
+			for (const node of nodes) {
+				// Re-enable pointer interactions for a specific injected element
+				if (node.classList.contains("charting-drag-cover")) {
+					node.style.pointerEvents = "auto";
+				}
+			}
+		}}
+	>
+		{/* your app */}
+	</DismissableLayer.Provider>
+);
+```
