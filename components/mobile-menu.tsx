@@ -3,13 +3,18 @@ import * as React from "react";
 import { RemoveScroll } from "react-remove-scroll";
 import { Slot } from "radix-ui";
 import { Box, Portal, Theme } from "@radix-ui/themes";
-import { MobileMenuContext, useMobileMenuContext } from "./mobile-menu-context";
+import {
+	MobileMenuContext,
+	MobileMenuOverlayContext,
+	useMobileMenuContext,
+} from "./mobile-menu-context";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Memoizer } from "./memoizer";
 
 export const MobileMenuProvider = ({ children }: { children: React.ReactNode }) => {
 	const [open, setOpen] = React.useState(false);
 	const menuRootRef = React.useRef<HTMLDivElement>(null);
+	const triggerRef = React.useRef<HTMLButtonElement>(null);
 	React.useEffect(() => {
 		// Match @media (--md)
 		const mediaQueryList = window.matchMedia("(min-width: 1024px)");
@@ -24,7 +29,7 @@ export const MobileMenuProvider = ({ children }: { children: React.ReactNode }) 
 	}, []);
 
 	return (
-		<MobileMenuContext value={{ open, setOpen, menuRootRef }}>
+		<MobileMenuContext value={{ open, setOpen, menuRootRef, triggerRef }}>
 			<Memoizer>{children}</Memoizer>
 		</MobileMenuContext>
 	);
@@ -55,7 +60,7 @@ export const MobileMenu = ({ children }: MobileMenuProps) => {
 							backgroundColor: "var(--color-background)",
 						}}
 					>
-						{children}
+						<MobileMenuOverlayContext value={true}>{children}</MobileMenuOverlayContext>
 					</Box>
 				</RemoveScroll>
 			</Theme>
