@@ -77,7 +77,7 @@
 		"@types/lodash.debounce": "^4.0.9",
 		"@types/lodash.kebabcase": "^4.1.9",
 		"@types/lodash.upperfirst": "^4.3.9",
-		"@types/node": "^24",
+		"@types/node": "^26",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"@types/refractor": "^3.4.1",
@@ -93,7 +93,7 @@
 		"wrangler": "^4.129.1"
 	},
 	"engines": {
-		"node": "24.x"
+		"node": "26.x"
 	},
 	"packageManager": "pnpm@10.2.0"
 }
