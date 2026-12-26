@@ -2,6 +2,7 @@ import { getAllFrontmatter } from "@utils/mdx";
 import { getMdxBySlug } from "@utils/mdx";
 import { MdxContent } from "@components/mdx-content";
 import { QuickNav } from "@components/quick-nav";
+import { PrimitivesReleasesDoc } from "@components/primitives-releases-doc";
 import { baseMetadata } from "@utils/metadata";
 import type { Metadata } from "next";
 
@@ -21,6 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function OverviewDoc({ params }: PageProps) {
 	const { slug } = await params;
+
+	if (slug === "releases") {
+		return <PrimitivesReleasesDoc page={1} />;
+	}
+
 	const { frontmatter, code } = await getMdxBySlug(DOCS_BASE, slug);
 
 	return (

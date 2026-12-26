@@ -1,0 +1,5 @@
+.pageNumber {
+	@media (min-width: 768px) {
+		order: 2;
+	}
+}

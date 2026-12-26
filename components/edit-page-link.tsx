@@ -1,12 +1,14 @@
 "use client";
 import { Box, Link, Separator } from "@radix-ui/themes";
 import { usePathname } from "next/navigation";
+import { normalizePrimitivesDocsSlug } from "@utils/releases-paths";
 
 const DATA_FOLDER_PATH = "https://github.com/radix-ui/website/edit/main/data";
 
 export function EditPageLink() {
 	const pathname = usePathname();
-	const editUrl = `${DATA_FOLDER_PATH}${pathname}.mdx`;
+	const slug = normalizePrimitivesDocsSlug(pathname?.substring(1) ?? "");
+	const editUrl = `${DATA_FOLDER_PATH}/${slug}.mdx`;
 
 	return (
 		<Box>

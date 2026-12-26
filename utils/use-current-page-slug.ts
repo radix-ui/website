@@ -1,6 +1,7 @@
 import { usePathname } from "next/navigation";
+import { normalizePrimitivesDocsSlug } from "@utils/releases-paths";
 
 export function useCurrentPageSlug() {
 	const pathname = usePathname();
-	return pathname?.substring(1) ?? "";
+	return normalizePrimitivesDocsSlug(pathname?.substring(1) ?? "");
 }

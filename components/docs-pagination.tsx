@@ -8,6 +8,11 @@ import { useCurrentPageSlug } from "@utils/use-current-page-slug";
 export function DocsPagination({ allRoutes }: { allRoutes: Route[] }) {
 	const currentPageSlug = useCurrentPageSlug();
 	const currentPageIndex = allRoutes.findIndex((page) => page.slug === currentPageSlug);
+
+	if (currentPageIndex === -1) {
+		return null;
+	}
+
 	const previous = allRoutes[currentPageIndex - 1];
 	const next = allRoutes[currentPageIndex + 1];
 
