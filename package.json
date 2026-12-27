@@ -50,7 +50,7 @@
 		"postcss": "^8.5.15",
 		"prism-react-renderer": "^2.3.1",
 		"prismjs": "^1.30.0",
-		"radix-ui": "^1.10.0",
+		"radix-ui": "^1.10.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"react-remove-scroll": "^2.7.2",
